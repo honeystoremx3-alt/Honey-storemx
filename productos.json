@@ -1,0 +1,46 @@
+{
+  "tienda": {
+    "whatsapp": "526461481411",
+    "instagram": "honeystoremx",
+    "hoja": "https://docs.google.com/spreadsheets/d/e/2PACX-1vT_MFXVRCOILuqxabLy86RXUykFSIBIegXwyPLpoiFGcM3ZgbVa0lyqLKlmZi4wnEZmmIlFYsftdvJK/pub?gid=296427569&single=true&output=csv",
+    "banner": "fotos/banner.jpg",
+    "logo": "fotos/logo.png"
+  },
+  "productos": [
+    {
+      "id": "camiseta-oversize",
+      "nombre": "Camiseta oversize Honey",
+      "categoria": "Camisetas",
+      "precio": 399,
+      "imagen": "fotos/camiseta-oversize.jpg",
+      "tallas": { "S": 3, "M": 5, "L": 2, "XL": 0 }
+    },
+    {
+      "id": "camiseta-graphic",
+      "nombre": "Camiseta graphic negra",
+      "categoria": "Camisetas",
+      "precio": 449,
+      "imagen": "fotos/camiseta-graphic.jpg",
+      "tallas": { "S": 0, "M": 4, "L": 4, "XL": 1 }
+    },
+    {
+      "id": "yeezy-slide",
+      "nombre": "Yeezy Slide",
+      "categoria": "Calzado",
+      "precio": 1299,
+      "colores": [
+        { "nombre": "Onyx", "hex": "#1b1b1b", "imagen": "fotos/yeezy-onyx.jpg", "tallas": { "25": 1, "26": 2, "27": 2, "28": 0, "29": 1 } },
+        { "nombre": "Bone", "hex": "#e6dccb", "imagen": "fotos/yeezy-bone.jpg", "tallas": { "25": 0, "26": 1, "27": 3, "28": 2, "29": 0 } },
+        { "nombre": "Resin", "hex": "#b8860b", "imagen": "fotos/yeezy-resin.jpg", "tallas": { "25": 2, "26": 0, "27": 1, "28": 1, "29": 1 } }
+      ]
+    },
+    {
+      "id": "gorra-honey",
+      "nombre": "Gorra Honey",
+      "categoria": "Accesorios",
+      "precio": 299,
+      "imagen": "fotos/gorra.jpg",
+      "stock": 6
+    }
+  ]
+}
