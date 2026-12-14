@@ -318,7 +318,7 @@ fetch('productos.json?v=' + Date.now()).then(r => r.json()).then(async d => {
       if(lista.length) DATA.productos = lista;
     }catch(e){ /* si la hoja falla, se usa el inventario de productos.json */ }
   }
-  const t = d.tienda, ig = 'https://instagram.com/' + t.instagram, wa = 'https://wa.me/' + t.whatsapp;
+  const t = d.tienda, ig = 'https://www.instagram.com/honey_store_mx?lqvp=MWQ0Z3JpcGU3NTUybQ%3D%3D&utm_source=qr' + t.instagram, wa = 'https://wa.me/' + t.whatsapp;
   $('#lnkIg').href = $('#ftIg').href = ig; $('#lnkWa').href = wa;
   $('#ftIg').textContent = 'Instagram @' + t.instagram;
   if(t.banner){ const i = new Image(); i.onload = () => $('#hero').style.setProperty('--img', `url(${t.banner})`); i.src = t.banner; }
