@@ -1,0 +1,351 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Honey Store MX | Ropa urbana y calzado</title>
+<meta name="description" content="Honey Store MX: ropa urbana, camisetas y calzado desde Ensenada. Pide por WhatsApp, enviamos a todo México.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600&family=Jost:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{--negro:#000;--blanco:#fff;--gris:#6f6f6f;--linea:#e6e6e6;--suave:#f1f1f0;--serif:'Cormorant Garamond',Georgia,serif;--sans:'Jost',system-ui,sans-serif;--margen:clamp(1.2rem,4vw,3.5rem)}
+*{box-sizing:border-box;margin:0}
+body{font-family:var(--sans);font-weight:400;font-size:.95rem;background:var(--blanco);color:var(--negro);line-height:1.6;-webkit-font-smoothing:antialiased}
+button{font:inherit;color:inherit;cursor:pointer}
+a{color:inherit}
+:focus-visible{outline:2px solid var(--negro);outline-offset:3px}
+
+/* Intro */
+#intro{position:fixed;inset:0;z-index:50;background:radial-gradient(circle at 50% 38%,#262626,#000 72%);color:var(--blanco);display:flex;flex-direction:column;align-items:center;justify-content:flex-end;padding:0 1rem 13vh;padding-bottom:13svh;transition:opacity .8s}
+#intro.fuera{opacity:0;pointer-events:none}
+#intro canvas{position:absolute;inset:0;width:100%;height:100%}
+#intro h1{position:relative;font:500 1.15rem var(--serif);letter-spacing:.55em;text-indent:.55em;text-transform:uppercase}
+#intro p{position:relative;margin:.6rem 0 2rem;color:#9a9a9a;font-weight:300;letter-spacing:.12em}
+.entrar{position:relative;background:none;border:1px solid rgba(255,255,255,.7);padding:.75rem 3rem;font-weight:300;letter-spacing:.25em;text-indent:.25em;transition:background .25s,color .25s}
+.entrar:hover{background:var(--blanco);color:var(--negro)}
+
+/* Cabecera */
+header{position:sticky;top:0;z-index:10;display:grid;grid-template-columns:1fr auto 1fr;align-items:center;padding:1.1rem var(--margen);background:rgba(255,255,255,.94);backdrop-filter:blur(8px);border-bottom:1px solid var(--linea)}
+.marca{font:600 1.25rem var(--serif);letter-spacing:.32em;text-transform:uppercase;text-decoration:none;text-align:center}
+header nav{display:flex;gap:1.6rem;font-weight:300}
+header nav:last-child{justify-content:flex-end}
+header nav a{text-decoration:none;padding-bottom:2px;border-bottom:1px solid transparent}
+header nav a:hover{border-color:var(--negro)}
+
+/* Banner */
+.hero{height:min(72vh,680px);height:min(72svh,680px);display:flex;align-items:flex-end;padding:var(--margen);color:var(--blanco);background:linear-gradient(0deg,rgba(0,0,0,.55),rgba(0,0,0,0) 55%),var(--img,none) center/cover,linear-gradient(135deg,#1c1c1c,#4a4a4a)}
+.hero h2{font:500 clamp(1.8rem,3.6vw,2.8rem)/1.1 var(--serif);margin-bottom:.4rem}
+.hero p{font-weight:300;margin-bottom:1.2rem;max-width:30rem}
+.hero a{font-weight:400;text-decoration:none;border-bottom:1px solid var(--blanco);padding-bottom:3px}
+
+/* Colección */
+main{padding:3.5rem var(--margen) 5rem}
+#filtros{display:flex;gap:1.8rem;margin-bottom:2.5rem;border-bottom:1px solid var(--linea)}
+#filtros button{background:none;border:0;border-bottom:1px solid transparent;padding:0 0 .7rem;margin-bottom:-1px;color:var(--gris);font-weight:300}
+#filtros button[aria-pressed=true]{color:var(--negro);border-color:var(--negro)}
+#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(250px,1fr));gap:3rem 1.6rem}
+.card{display:flex;flex-direction:column}
+.foto{aspect-ratio:4/5;background:var(--suave);position:relative;overflow:hidden;display:grid;place-items:center;color:#b0b0b0;font-weight:300;font-size:.85rem}
+.foto img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
+.agot{position:absolute;top:.8rem;left:.8rem;background:var(--blanco);padding:.15rem .7rem;font-size:.78rem;letter-spacing:.06em}
+.abrir{background:none;border:0;padding:0;text-align:left;width:100%;display:flex;flex-direction:column;gap:.7rem}
+.abrir:hover .foto img{transform:scale(1.03)}
+.foto img{transition:transform .5s}
+.sub{color:var(--gris);font-weight:300;font-size:.82rem;margin-top:-.35rem}
+.flecha{position:absolute;top:50%;transform:translateY(-50%);width:2.4rem;height:2.4rem;border:0;background:rgba(255,255,255,.9);font-size:1.5rem;line-height:1;padding:0;z-index:2}
+.flecha:hover{background:var(--blanco)}
+.izq{left:.7rem}.der{right:.7rem}
+#modal{position:fixed;inset:0;z-index:40;display:flex;align-items:center;justify-content:center;padding:1.5rem}
+#modal[hidden]{display:none}
+.velo{position:absolute;inset:0;background:rgba(0,0,0,.55)}
+.panel{position:relative;background:var(--blanco);width:min(1100px,100%);max-height:calc(100vh - 3rem);overflow:auto;padding:2.2rem}
+.x{position:absolute;top:.6rem;right:1rem;background:none;border:0;font-size:2rem;line-height:1;z-index:3}
+.det{display:grid;grid-template-columns:minmax(0,1.3fr) minmax(0,1fr);gap:2.5rem}
+.galeria{display:grid;grid-template-columns:4rem 1fr;gap:.8rem;align-items:start}
+.galeria.una{grid-template-columns:1fr}
+.minis{display:flex;flex-direction:column;gap:.5rem;max-height:min(75vh,40rem);overflow-y:auto}
+.minis button{width:100%;aspect-ratio:4/5;padding:0;border:1px solid var(--linea);background:var(--suave);opacity:.6;overflow:hidden;flex:none}
+.minis button[aria-pressed=true]{border-color:var(--negro);opacity:1}
+.minis img{width:100%;height:100%;object-fit:cover;display:block}
+.principal{position:relative;aspect-ratio:4/5;max-height:78vh;width:100%;background:var(--suave);overflow:hidden;display:grid;place-items:center;color:#b0b0b0;font-weight:300;font-size:.85rem}
+.principal img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;transition:transform .15s}
+@media (hover:hover){.principal:hover img{transform:scale(2);cursor:zoom-in}}
+.datos{display:flex;flex-direction:column;gap:1.1rem;padding-top:1.4rem}
+.cat{color:var(--gris);font-weight:300;font-size:.85rem}
+.datos h2{font:500 2rem/1.1 var(--serif)}
+.datos .precio{font-size:1.5rem}
+.datos .pedir{margin-top:.4rem}
+.nota{color:var(--gris);font-weight:300;font-size:.85rem}
+@media (max-width:760px){
+  #modal{padding:0}
+  .panel{width:100%;height:100%;max-height:none;padding:3.2rem 1rem 1.5rem}
+  .det{grid-template-columns:1fr;gap:1.2rem}
+  .galeria{grid-template-columns:1fr}
+  .minis{flex-direction:row;order:2;max-height:none;overflow:auto hidden}
+  .minis button{width:3.4rem}
+  .datos{padding-top:0}
+  .x{top:.5rem}
+}
+.info{padding-top:1rem;display:flex;flex-direction:column;gap:.85rem;flex:1}
+.cab{display:flex;justify-content:space-between;gap:1rem;align-items:baseline}
+.nom{font:500 1.35rem/1.15 var(--serif)}
+.precio{font-weight:300;white-space:nowrap}
+.fila{display:flex;flex-wrap:wrap;gap:.5rem;align-items:center}
+.fila small{width:100%;color:var(--gris);font-weight:300;font-size:.82rem}
+.color{width:1.5rem;height:1.5rem;border-radius:50%;border:1px solid var(--linea);padding:0;outline:2px solid transparent;outline-offset:3px}
+.color[aria-pressed=true]{outline-color:var(--negro)}
+.modelo{width:3.4rem;aspect-ratio:4/5;padding:0;border:1px solid var(--linea);background:var(--suave);overflow:hidden;outline:2px solid transparent;outline-offset:2px}
+.modelo img{width:100%;height:100%;object-fit:cover;display:block}
+.modelo[aria-pressed=true]{border-color:var(--negro);outline-color:var(--negro)}
+.modelo.sin{opacity:.4}
+.talla{min-width:2.6rem;padding:.3rem .5rem;border:1px solid var(--linea);background:none;font-weight:300}
+.talla:hover:not(:disabled){border-color:var(--negro)}
+.talla[aria-pressed=true]{background:var(--negro);border-color:var(--negro);color:var(--blanco)}
+.talla:disabled{color:#bcbcbc;text-decoration:line-through;cursor:not-allowed}
+.pedir{margin-top:auto;background:var(--negro);color:var(--blanco);border:1px solid var(--negro);padding:.75rem;letter-spacing:.04em;transition:background .2s,color .2s}
+.pedir:hover:not(:disabled){background:var(--blanco);color:var(--negro)}
+.pedir:disabled{background:var(--suave);border-color:var(--suave);color:#999;cursor:not-allowed}
+
+footer{border-top:1px solid var(--linea);padding:2.2rem var(--margen);display:flex;flex-wrap:wrap;gap:1rem;justify-content:space-between;color:var(--gris);font-weight:300}
+footer a{color:var(--negro);text-underline-offset:4px}
+
+@media (max-width:640px){
+  .hero{height:62vh;height:62svh;min-height:380px;padding:1.4rem 1.2rem}
+  .hero h2{font-size:1.75rem}
+  .hero p{font-size:.9rem}
+  header{grid-template-columns:1fr auto}
+  header nav:first-child{display:none}
+  .marca{text-align:left;font-size:1.05rem}
+  #grid{grid-template-columns:repeat(2,1fr);gap:2.2rem .9rem}
+  .cab{flex-direction:column;gap:.1rem}
+  .nom{font-size:1.15rem}
+}
+@media (prefers-reduced-motion:reduce){#intro,.entrar,.pedir{transition:none}}
+</style>
+</head>
+<body>
+
+<section id="intro" aria-label="Bienvenida">
+  <h1>Honey Store MX</h1>
+  <p>Ropa urbana · Ensenada</p>
+  <button class="entrar" id="entrar">Entrar</button>
+</section>
+
+<header>
+  <nav><a href="#tienda">Colección</a></nav>
+  <a class="marca" href="#">Honey Store MX</a>
+  <nav>
+    <a id="lnkIg" href="#" target="_blank" rel="noopener">Instagram</a>
+    <a id="lnkWa" href="#" target="_blank" rel="noopener">WhatsApp</a>
+  </nav>
+</header>
+
+<section class="hero" id="hero">
+  <div>
+    <h2>Ropa urbana y calzado</h2>
+    <p>Hecho para el día a día. Enviamos a todo México.</p>
+    <a href="#tienda">Ver colección</a>
+  </div>
+</section>
+
+<main id="tienda">
+  <div id="filtros" role="group" aria-label="Categorías"></div>
+  <div id="grid" aria-live="polite"></div>
+</main>
+
+<footer>
+  <span>© Honey Store MX · Ensenada, Baja California</span>
+  <a id="ftIg" href="#" target="_blank" rel="noopener">Instagram</a>
+</footer>
+
+<div id="modal" hidden role="dialog" aria-modal="true" aria-label="Detalle del producto">
+  <div class="velo" data-a="cerrar"></div>
+  <div class="panel"><button class="x" data-a="cerrar" aria-label="Cerrar">×</button><div id="detalle"></div></div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const esc = s => String(s ?? '').replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+let DATA, filtro = 'Todo';
+const sel = {};
+
+/* ---------- Intro 3D: logo de Honey Store en blanco y negro ---------- */
+const LOGO3D = {"k":0.01011,"f":[{"o":"-209,201,-210,204,-209,216,-203,229,-195,238,-178,249,-159,256,-130,262,-108,264,-107,265,-98,265,-97,266,-64,267,-64,261,-68,241,-69,203,-70,202,-160,201,-161,200,-192,200,-193,199,-206,199","h":[]},{"o":"210,202,206,198,200,198,199,199,155,200,154,201,68,203,67,204,68,209,68,241,67,242,67,251,64,267,95,266,96,265,104,265,112,263,133,261,153,257,173,251,190,242,201,232,205,226,209,216","h":["157,246,155,248,145,252,142,252,139,250,140,248,145,246,150,246,151,245,156,245"]},{"o":"-235,-66,-239,-55,-242,-39,-241,-21,-236,-16,-221,-17,-212,-19,-189,-20,-188,-21,-152,-22,-151,-23,-114,-23,-104,-21,-99,-15,-100,-9,-104,-5,-110,-3,-155,-3,-156,-2,-173,-2,-174,-1,-185,-1,-186,0,-198,0,-199,1,-226,3,-244,8,-251,12,-257,18,-262,27,-264,35,-264,42,-265,43,-264,45,-265,47,-264,48,-265,50,-264,65,-265,67,-263,75,-256,82,-253,83,-235,83,-234,82,-214,82,-213,81,-182,80,-181,79,-110,77,-104,83,-105,92,-112,97,-189,100,-190,101,-224,102,-225,103,-243,103,-250,105,-255,110,-257,117,-257,127,-256,128,-255,140,-251,151,-242,166,-239,169,-230,174,-211,178,-178,179,-177,180,-60,182,-50,164,-36,149,-21,140,-9,137,12,138,31,146,49,163,60,182,141,181,142,180,187,179,188,178,205,178,206,177,224,176,234,173,242,168,246,164,253,152,258,135,258,112,256,108,250,104,241,102,222,102,221,101,121,98,111,96,105,90,106,81,110,77,113,76,120,76,125,78,185,79,186,80,226,81,227,82,245,82,246,83,256,82,263,77,266,68,266,40,265,39,265,34,262,24,258,18,249,10,238,5,229,3,222,3,221,2,186,0,185,-1,162,-2,161,-3,110,-3,104,-6,101,-12,102,-17,106,-21,111,-23,153,-23,154,-22,173,-22,174,-21,237,-17,240,-20,243,-27,243,-42,239,-60,229,-79,218,-90,210,-94,207,-94,204,-96,192,-99,172,-101,171,-102,135,-104,134,-105,102,-106,101,-107,98,-106,96,-107,79,-107,78,-108,-47,-109,-48,-108,-104,-107,-105,-106,-118,-106,-119,-105,-133,-105,-134,-104,-144,-104,-145,-103,-169,-102,-170,-101,-185,-100,-203,-96,-218,-89,-229,-77","h":["-214,164,-210,163,-206,165,-208,167,-213,166","228,153,219,162,215,161,216,158,220,154,224,152","-252,37,-249,40,-251,47,-253,46,-253,38","-75,-72,-20,-72,-19,-71,-19,-69,-27,-53,-30,-40,-30,2,-28,3,-24,2,-21,3,-20,2,-13,2,-12,3,3,3,4,2,9,2,10,3,11,2,17,2,18,3,25,2,27,3,28,2,30,3,32,2,32,-37,31,-38,31,-44,24,-59,21,-70,23,-72,76,-72,77,-71,76,-64,71,-54,70,-36,69,-35,69,79,70,80,71,93,77,105,77,110,76,111,23,111,21,109,22,104,25,100,31,86,31,79,32,78,32,31,-30,31,-30,80,-27,91,-19,110,-20,111,-75,111,-76,110,-76,107,-72,99,-68,83,-68,-37,-69,-38,-69,-52,-76,-67"]},{"o":"-190,-133,-190,-127,-188,-123,-184,-120,-174,-121,-173,-122,-165,-122,-164,-123,-151,-123,-150,-124,-123,-125,-122,-126,-102,-126,-101,-127,-68,-128,-67,-129,-13,-129,-12,-130,55,-129,56,-128,59,-129,60,-128,80,-128,81,-127,104,-127,105,-126,167,-123,176,-121,177,-122,186,-121,190,-124,190,-136,181,-155,166,-172,150,-182,132,-187,109,-189,108,-190,62,-192,61,-193,37,-193,36,-194,-68,-193,-69,-192,-87,-192,-88,-191,-113,-190,-114,-189,-122,-189,-138,-186,-156,-179,-174,-164,-184,-150","h":["-142,-169,-147,-164,-150,-163,-154,-164,-151,-168,-147,-170"]},{"o":"-95,-217,-95,-214,25,-214,26,-213,31,-214,32,-213,90,-213,91,-212,97,-212,97,-215,87,-230,70,-246,59,-253,41,-261,16,-267,-15,-267,-35,-263,-49,-258,-62,-251,-78,-239,-87,-229","h":[]}]};
+function intro3D(){
+  if(!window.THREE) return () => {};
+  const cont = $('#intro'), cv = document.createElement('canvas');
+  cont.prepend(cv);
+  const r = new THREE.WebGLRenderer({canvas:cv, alpha:true, antialias:true});
+  r.setPixelRatio(Math.min(devicePixelRatio, 2));
+  const sc = new THREE.Scene(), cam = new THREE.PerspectiveCamera(45, 1, .1, 100);
+  cam.position.z = 12;
+  sc.add(new THREE.AmbientLight(0xffffff, .55));
+  const l1 = new THREE.DirectionalLight(0xffffff, 1.1); l1.position.set(4, 6, 10); sc.add(l1);
+  const l2 = new THREE.DirectionalLight(0xffffff, .45); l2.position.set(-6, -2, 6); sc.add(l2);
+  const k = LOGO3D.k, g = new THREE.Group(); sc.add(g);
+  const pts = s => { const a = s.split(',').map(Number), v = []; for(let i = 0; i < a.length; i += 2) v.push(new THREE.Vector2(a[i] * k, -a[i + 1] * k)); return v; };
+  const formas = LOGO3D.f.map(f => { const sh = new THREE.Shape(pts(f.o)); f.h.forEach(h => sh.holes.push(new THREE.Path(pts(h)))); return sh; });
+  const geo = new THREE.ExtrudeGeometry(formas, {depth:.7, bevelEnabled:true, bevelThickness:.05, bevelSize:.025, bevelSegments:2});
+  geo.translate(0, 0, -.35);
+  g.add(new THREE.Mesh(geo, new THREE.MeshStandardMaterial({color:0xf4f4f4, roughness:.5, metalness:.1})));
+  let mx = 0, giro = 0, arr = false, ux = 0, raf, t0 = performance.now();
+  addEventListener('pointermove', e => { if(e.pointerType === 'mouse') mx = e.clientX / innerWidth - .5; });
+  cv.style.touchAction = 'none';
+  cv.addEventListener('pointerdown', e => { arr = true; ux = e.clientX; });
+  cv.addEventListener('pointermove', e => { if(arr){ giro = Math.max(-1.4, Math.min(1.4, giro + (e.clientX - ux) * .012)); ux = e.clientX; } });
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => cv.addEventListener(ev, () => arr = false));
+  function size(){ const w = cont.clientWidth, h = cont.clientHeight; r.setSize(w, h, false); cam.aspect = w / h; cam.updateProjectionMatrix(); g.position.y = h > w ? 1.7 : 1; g.scale.setScalar(Math.min(1, cam.aspect * 9.9 * .88 / 5.5) * .78); }
+  size(); addEventListener('resize', size);
+  const calma = matchMedia('(prefers-reduced-motion:reduce)').matches;
+  (function loop(){
+    raf = requestAnimationFrame(loop);
+    const t = (performance.now() - t0) / 1000;
+    if(!arr) giro *= .96;
+    g.rotation.y = Math.sin(t * (calma ? .5 : .7)) * (calma ? .25 : .6) + mx * .6 + giro;
+    g.rotation.x = Math.sin(t * .45) * (calma ? .04 : .08);
+    r.render(sc, cam);
+  })();
+  return () => { cancelAnimationFrame(raf); r.dispose(); };
+}
+
+/* ---------- Tienda ---------- */
+const variante = (p, i) => p.colores ? p.colores[i] : p;
+const fotosDe = (p, c) => { const v = variante(p, c); return (v.imagen || p.imagen || '').split('|').map(x => x.trim()).filter(Boolean); };
+const hayStock = v => v.tallas ? Object.values(v.tallas).some(n => n > 0) : (v.stock ?? 1) > 0;
+const agotado = p => p.colores ? !p.colores.some(hayStock) : !hayStock(p);
+
+function card(p){
+  const fs = p.portada ? [p.portada] : fotosDe(p, 0), ag = agotado(p);
+  return `<article class="card"><button class="abrir" data-a="abrir" data-id="${esc(p.id)}"><span class="foto">${fs.length ? `<img src="${esc(fs[0])}" alt="${esc(p.nombre)}" loading="lazy" onerror="this.remove()">` : ''}<span>Foto próximamente</span>${ag ? '<span class="agot">Agotado</span>' : ''}</span><span class="cab"><span class="nom">${esc(p.nombre)}</span><span class="precio">$${Number(p.precio).toLocaleString('es-MX')} MXN</span></span>${p.colores ? `<span class="sub">${p.colores.length} ${p.colores.some(c => !c.hex) ? 'modelos' : 'colores'}</span>` : ''}</button></article>`;
+}
+
+function detalle(p){
+  const s = sel[p.id] || (sel[p.id] = {c:0, t:null, f:0});
+  const v = variante(p, s.c), fs = fotosDe(p, s.c), ag = agotado(p);
+  if(s.f >= fs.length) s.f = 0;
+  const colores = p.colores ? `<div class="fila"><small>${v.hex ? 'Color' : 'Modelo'} · ${esc(v.nombre)}</small>${p.colores.map((c, i) => c.hex
+    ? `<button class="color" style="background:${esc(c.hex)}" data-a="color" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${i === s.c}" aria-label="${esc(c.nombre)}"></button>`
+    : `<button class="modelo${hayStock(c) ? '' : ' sin'}" data-a="color" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${i === s.c}" aria-label="${esc(c.nombre)}" title="${esc(c.nombre)}"><img src="${esc(fotosDe(p, i)[0] || '')}" alt="" onerror="this.remove()"></button>`).join('')}</div>` : '';
+  const tallas = v.tallas ? `<div class="fila"><small>Talla</small>${Object.entries(v.tallas).map(([t, n]) =>
+    `<button class="talla" data-a="talla" data-id="${esc(p.id)}" data-t="${esc(t)}" aria-pressed="${s.t === t}" ${n < 1 ? 'disabled' : ''}>${esc(t)}</button>`).join('')}</div>` : '';
+  const falta = v.tallas && !s.t;
+  const txt = ag ? 'Agotado' : falta ? (hayStock(v) ? 'Elige tu talla' : 'Color agotado') : 'Pedir por WhatsApp';
+  const flechas = fs.length > 1 ? `<button class="flecha izq" data-a="foto" data-id="${esc(p.id)}" data-d="-1" aria-label="Foto anterior">‹</button><button class="flecha der" data-a="foto" data-id="${esc(p.id)}" data-d="1" aria-label="Foto siguiente">›</button>` : '';
+  const minis = fs.length > 1 ? `<div class="minis">${fs.map((u, i) => `<button data-a="miniatura" data-id="${esc(p.id)}" data-i="${i}" aria-pressed="${i === s.f}" aria-label="Ver foto ${i + 1}"><img src="${esc(u)}" alt="" loading="lazy" onerror="this.parentNode.remove()"></button>`).join('')}</div>` : '';
+  $('#detalle').innerHTML = `<div class="det"><div class="galeria${fs.length > 1 ? '' : ' una'}">${minis}<div class="principal">${fs.length ? `<img src="${esc(fs[s.f])}" alt="${esc(p.nombre)}" onerror="this.remove()">` : ''}<span>Foto próximamente</span>${flechas}${ag ? '<span class="agot">Agotado</span>' : ''}</div></div>
+  <div class="datos"><span class="cat">${esc(p.categoria)}</span><h2>${esc(p.nombre)}</h2><div class="precio">$${Number(p.precio).toLocaleString('es-MX')} MXN</div>${colores}${tallas}
+  <button class="pedir" data-a="pedir" data-id="${esc(p.id)}" ${ag || falta ? 'disabled' : ''}>${txt}</button><p class="nota">Envíos a todo México. El pedido y el pago se acuerdan por WhatsApp.</p></div></div>`;
+}
+
+let actual = null;
+function abrir(id){
+  actual = DATA.productos.find(x => x.id === id);
+  detalle(actual);
+  $('#modal').hidden = false; document.body.style.overflow = 'hidden';
+  $('#modal .x').focus();
+}
+function cerrar(){ $('#modal').hidden = true; document.body.style.overflow = ''; actual = null; }
+
+function pintar(){
+  const cats = ['Todo', ...new Set(DATA.productos.map(p => p.categoria))];
+  $('#filtros').innerHTML = cats.map(c => `<button data-a="filtro" data-c="${esc(c)}" aria-pressed="${c === filtro}">${esc(c)}</button>`).join('');
+  $('#grid').innerHTML = DATA.productos.filter(p => filtro === 'Todo' || p.categoria === filtro).map(card).join('');
+}
+
+document.addEventListener('click', e => {
+  const b = e.target.closest('[data-a]'); if(!b || !DATA) return;
+  const a = b.dataset.a;
+  if(a === 'filtro'){ filtro = b.dataset.c; return pintar(); }
+  if(a === 'abrir') return abrir(b.dataset.id);
+  if(a === 'cerrar') return cerrar();
+  const p = DATA.productos.find(x => x.id === b.dataset.id), s = sel[b.dataset.id];
+  if(a === 'color'){ s.c = +b.dataset.i; s.t = null; s.f = 0; }
+  if(a === 'talla'){ s.t = b.dataset.t; }
+  if(a === 'foto'){ const n = fotosDe(p, s.c).length; s.f = (s.f + +b.dataset.d + n) % n; }
+  if(a === 'miniatura'){ s.f = +b.dataset.i; }
+  if(a === 'pedir'){
+    const v = variante(p, s.c);
+    const msg = `Hola, quiero pedir: ${p.nombre}${p.colores ? (v.hex ? ' color ' : ' modelo ') + v.nombre : ''}${s.t ? ' talla ' + s.t : ''} ($${p.precio} MXN). ¿Sigue disponible?`;
+    return window.open(`https://wa.me/${DATA.tienda.whatsapp}?text=${encodeURIComponent(msg)}`, '_blank', 'noopener');
+  }
+  detalle(p);
+});
+
+document.addEventListener('keydown', e => {
+  if(!actual) return;
+  if(e.key === 'Escape') return cerrar();
+  if(e.key === 'ArrowRight' || e.key === 'ArrowLeft'){
+    const s = sel[actual.id], n = fotosDe(actual, s.c).length;
+    if(n > 1){ s.f = (s.f + (e.key === 'ArrowRight' ? 1 : -1) + n) % n; detalle(actual); }
+  }
+});
+
+document.addEventListener('mousemove', e => {
+  const z = e.target.closest && e.target.closest('.principal'), im = z && z.querySelector('img');
+  if(im){ const r = z.getBoundingClientRect(); im.style.transformOrigin = `${(e.clientX - r.left) / r.width * 100}% ${(e.clientY - r.top) / r.height * 100}%`; }
+});
+
+/* ---------- Inventario desde Google Sheets (CSV publicado) ---------- */
+function leerCSV(t){
+  const rows = []; let r = [], c = '', q = false;
+  for(let i = 0; i < t.length; i++){
+    const ch = t[i];
+    if(q){ if(ch === '"'){ if(t[i + 1] === '"'){ c += '"'; i++; } else q = false; } else c += ch; }
+    else if(ch === '"') q = true;
+    else if(ch === ','){ r.push(c); c = ''; }
+    else if(ch === '\n' || ch === '\r'){ if(ch === '\r' && t[i + 1] === '\n') i++; r.push(c); rows.push(r); r = []; c = ''; }
+    else c += ch;
+  }
+  if(c !== '' || r.length){ r.push(c); rows.push(r); }
+  return rows;
+}
+function desdeHoja(txt){
+  const rows = leerCSV(txt), cab = rows.shift().map(h => h.trim().toLowerCase()), mapa = {}, lista = [];
+  rows.forEach(f => {
+    const o = {}; cab.forEach((h, i) => o[h] = (f[i] || '').trim());
+    if(!o.id) return;
+    let p = mapa[o.id];
+    if(!p){ p = mapa[o.id] = {id:o.id, nombre:o.nombre, categoria:o.categoria || 'Otros', precio:+o.precio || 0, imagen:o.imagen}; lista.push(p); }
+    if(o.portada && !p.portada) p.portada = o.portada.split('|')[0].trim();
+    const n = Math.max(0, parseInt(o.stock) || 0);
+    let dest = p;
+    if(o.color){
+      p.colores = p.colores || [];
+      dest = p.colores.find(c => c.nombre === o.color);
+      if(!dest){ dest = {nombre:o.color, hex:o.hex ? (o.hex[0] !== '#' ? '#' : '') + o.hex : '', imagen:o.imagen}; p.colores.push(dest); }
+    }
+    if(o.talla){ dest.tallas = dest.tallas || {}; dest.tallas[o.talla] = n; } else dest.stock = n;
+  });
+  return lista;
+}
+
+fetch('productos.json?v=' + Date.now()).then(r => r.json()).then(async d => {
+  DATA = d;
+  if(d.tienda.hoja){
+    try{
+      const url = d.tienda.hoja + (d.tienda.hoja.includes('?') ? '&' : '?') + 't=' + Date.now();
+      const lista = desdeHoja(await (await fetch(url)).text());
+      if(lista.length) DATA.productos = lista;
+    }catch(e){ /* si la hoja falla, se usa el inventario de productos.json */ }
+  }
+  const t = d.tienda, ig = 'https://instagram.com/' + t.instagram, wa = 'https://wa.me/' + t.whatsapp;
+  $('#lnkIg').href = $('#ftIg').href = ig; $('#lnkWa').href = wa;
+  $('#ftIg').textContent = 'Instagram @' + t.instagram;
+  const movil = matchMedia('(max-width:640px)');
+  const banner = () => {
+    const urls = [movil.matches ? t.bannerMovil : '', t.banner].filter(Boolean);
+    (function probar(i){ if(i >= urls.length) return; const im = new Image(); im.onload = () => $('#hero').style.setProperty('--img', `url(${urls[i]})`); im.onerror = () => probar(i + 1); im.src = urls[i]; })(0);
+  };
+  banner(); movil.addEventListener('change', banner);
+  pintar();
+  const parar = intro3D();
+  $('#entrar').onclick = () => { $('#intro').classList.add('fuera'); setTimeout(() => { $('#intro').remove(); parar(); }, 850); };
+}).catch(() => {
+  $('#grid').textContent = 'No se pudo cargar el inventario. Revisa que productos.json esté junto a index.html.';
+  $('#entrar').onclick = () => $('#intro').remove();
+});
+</script>
+</body>
+</html>
